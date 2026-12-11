@@ -3,4 +3,4 @@ __pycache__/
 *.db
 screenshot.png
 streamlit.log
-.codeartsdoer/
+.codeartsdoer/.streamlit/secrets.toml
