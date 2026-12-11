@@ -53,11 +53,6 @@ html,body{height:100%;margin:0;padding:0}
   from{opacity:0;transform:translateY(14px)}
   to{opacity:1;transform:translateY(0)}
 }
-@keyframes rbo-shake{
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-4px)}
-  75%{transform:translateX(4px)}
-}
 
 .stApp{
   background:rgba(20,18,16,0.55) !important;
@@ -118,14 +113,10 @@ html,body{height:100%;margin:0;padding:0}
   .rbo-label{padding:.45rem 0 0 .9rem;animation:none !important}
   div[data-testid="stHorizontalBlock"]{padding:0 .9rem 0 0}
   .stButton>button{padding:.4rem .6rem;font-size:.72rem}
-  [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stChatMessage"]){
-    padding:0 .4rem 0 .9rem;max-height:50vh}
-  [data-testid="stChatMessage"]{padding:.6rem .75rem;margin:.35rem 0}
+  [data-testid="stChatMessage"]{padding:.6rem .75rem;margin:.35rem .9rem !important}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.88rem}
   [data-testid="stChatInput"]{padding:.2rem .5rem !important;border-radius:8px}
   [data-testid="stChatInput"] textarea{font-size:.88rem;max-height:70px !important}
-  [data-testid="stChatInput"] button{min-width:30px !important;min-height:28px !important;width:30px !important;height:28px !important}
-  [data-testid="stChatInput"] button svg{width:14px !important;height:14px !important}
   [data-testid="stAlert"]{margin:.5rem .9rem}
 }
 
@@ -143,8 +134,6 @@ html,body{height:100%;margin:0;padding:0}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.95rem}
   [data-testid="stChatInput"]{padding:.35rem .8rem !important;border-radius:12px}
   [data-testid="stChatInput"] textarea{font-size:.95rem;max-height:90px !important}
-  [data-testid="stChatInput"] button{min-width:42px !important;min-height:38px !important;width:42px !important;height:38px !important}
-  [data-testid="stChatInput"] button svg{width:22px !important;height:22px !important}
 }
 
 .rbo-bar{
@@ -173,10 +162,8 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
   transition:all .2s ease}
 .stButton>button:hover,.stButton>button:focus{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stChatMessage"]){
-  border:0 !important;padding:0 .6rem 0 1.2rem}
 [data-testid="stChatMessage"]{background:var(--grey);border-radius:10px;padding:.7rem .85rem;
-  margin:.45rem 0;border-left:3px solid var(--ink)}
+  margin:.45rem 1.2rem !important;border-left:3px solid var(--ink);width:auto !important}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){
   background:var(--ink);border-left:3px solid var(--red);border-radius:10px}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) *{color:#fff !important}
@@ -189,19 +176,40 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
 [data-testid="stChatInput"]{border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:none;padding:.3rem .7rem !important}
 [data-testid="stChatInput"] textarea{font:400 .92rem/1.3 var(--sans);color:var(--ink);max-height:80px !important}
 [data-testid="stChatInput"]:focus-within{border-color:var(--red);box-shadow:none}
-[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px;min-width:36px !important;min-height:32px !important;width:36px !important;height:32px !important}
-[data-testid="stChatInput"] button svg{width:18px !important;height:18px !important}
+[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px}
 [data-testid="stChatInput"] button:hover{background:var(--red)}
 [data-testid="stAlert"]{border-radius:10px;margin:.6rem 1.2rem}
 
-[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stChatMessage"]){
-  max-height:340px;overflow-y:auto;scrollbar-width:thin;
-  scrollbar-color:var(--line) transparent}
-[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stChatMessage"])::-webkit-scrollbar{
-  width:4px}
-[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stChatMessage"])::-webkit-scrollbar-thumb{
-  background:var(--line);border-radius:2px}
+.rbo-chat-scroll{
+  border:0 !important;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rbo-chat-scroll::-webkit-scrollbar{width:4px}
+.rbo-chat-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.rbo-chat-scroll > [data-testid="stVerticalBlock"]{
+  padding:.8rem 0 .5rem 0 !important}
+.rbo-chat-scroll [data-testid="stMarkdown"]{
+  padding:0 1.2rem !important;margin:0 !important}
+.rbo-chat-scroll [data-testid="stMarkdown"] p{
+  padding:0 !important;margin:0 !important}
 </style>
+<script>
+(function(){
+  function fixChatBox(){
+    document.querySelectorAll('.rbo-chat-marker').forEach(function(m){
+      var w=m.closest('[data-testid="stVerticalBlockBorderWrapper"]');
+      if(w){
+        w.classList.add('rbo-chat-scroll');
+        w.scrollTop=w.scrollHeight;
+      }
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',fixChatBox);
+  }else{fixChatBox();}
+  setTimeout(fixChatBox,100);
+  setTimeout(fixChatBox,300);
+})();
+</script>
 """, unsafe_allow_html=True)
 
 # ---- Header and intro (kept from the campaign copy)
@@ -235,8 +243,9 @@ if not api_key:
 # ---- Messages scroll inside a fixed-height box so the panel stays small
 box = st.container(height=330, border=False)
 with box:
+    st.markdown('<div class="rbo-chat-marker" style="display:none"></div>', unsafe_allow_html=True)
     if not st.session_state.history:
-        st.markdown("Tell me what you enjoy, who's coming, and when and where you'd like to go.")
+        st.markdown('<div style="padding:0 1.2rem">Tell me what you enjoy, who\'s coming, and when and where you\'d like to go.</div>', unsafe_allow_html=True)
     for message in st.session_state.history:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
