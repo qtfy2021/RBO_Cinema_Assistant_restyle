@@ -122,9 +122,9 @@ html,body{height:100%;margin:0;padding:0}
     padding:0 .4rem 0 .9rem;max-height:50vh}
   [data-testid="stChatMessage"]{padding:.6rem .75rem;margin:.35rem 0}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.88rem}
-  [data-testid="stChatInput"]{padding:.35rem .45rem !important;border-radius:8px}
-  [data-testid="stChatInput"] textarea{font-size:.88rem}
-  [data-testid="stChatInput"] button{min-width:30px !important;min-height:30px !important;width:30px !important;height:30px !important}
+  [data-testid="stChatInput"]{padding:.2rem .5rem !important;border-radius:8px}
+  [data-testid="stChatInput"] textarea{font-size:.88rem;max-height:70px !important}
+  [data-testid="stChatInput"] button{min-width:30px !important;min-height:28px !important;width:30px !important;height:28px !important}
   [data-testid="stChatInput"] button svg{width:14px !important;height:14px !important}
   [data-testid="stAlert"]{margin:.5rem .9rem}
 }
@@ -141,9 +141,9 @@ html,body{height:100%;margin:0;padding:0}
   .rbo-bar p{font-size:.8rem}
   .rbo-intro p{font-size:1.05rem}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.95rem}
-  [data-testid="stChatInput"]{padding:.6rem .7rem !important;border-radius:12px}
-  [data-testid="stChatInput"] textarea{font-size:.95rem}
-  [data-testid="stChatInput"] button{min-width:42px !important;min-height:42px !important;width:42px !important;height:42px !important}
+  [data-testid="stChatInput"]{padding:.35rem .8rem !important;border-radius:12px}
+  [data-testid="stChatInput"] textarea{font-size:.95rem;max-height:90px !important}
+  [data-testid="stChatInput"] button{min-width:42px !important;min-height:38px !important;width:42px !important;height:38px !important}
   [data-testid="stChatInput"] button svg{width:22px !important;height:22px !important}
 }
 
@@ -186,10 +186,10 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
 [data-testid="stChatMessage"] a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red)}
 [data-testid="stChatMessage"] a:hover{color:var(--red)}
 
-[data-testid="stChatInput"]{border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:none;padding:.5rem .6rem !important}
-[data-testid="stChatInput"] textarea{font:400 .92rem/1.4 var(--sans);color:var(--ink)}
+[data-testid="stChatInput"]{border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:none;padding:.3rem .7rem !important}
+[data-testid="stChatInput"] textarea{font:400 .92rem/1.3 var(--sans);color:var(--ink);max-height:80px !important}
 [data-testid="stChatInput"]:focus-within{border-color:var(--red);box-shadow:none}
-[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px;min-width:36px !important;min-height:36px !important;width:36px !important;height:36px !important}
+[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px;min-width:36px !important;min-height:32px !important;width:36px !important;height:32px !important}
 [data-testid="stChatInput"] button svg{width:18px !important;height:18px !important}
 [data-testid="stChatInput"] button:hover{background:var(--red)}
 [data-testid="stAlert"]{border-radius:10px;margin:.6rem 1.2rem}
