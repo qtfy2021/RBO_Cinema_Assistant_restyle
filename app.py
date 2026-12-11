@@ -56,15 +56,18 @@ html,body{height:100%;margin:0;padding:0}
 
 .stApp{
   background:rgba(20,18,16,0.55) !important;
-  display:flex !important;align-items:flex-start !important;justify-content:center !important;
-  padding:3vh 1rem 1rem !important;min-height:100vh !important;
+  padding:0 !important;min-height:100vh !important;
   backdrop-filter:blur(3px);
   -webkit-backdrop-filter:blur(3px);
   animation:rbo-overlay-in .4s ease both;
 }
-
+[data-testid="stMain"]{
+  padding:0 0 90px 0 !important;margin:0 !important;
+}
 [data-testid="stMainBlockContainer"],.block-container{
   max-width:460px !important;width:460px !important;
+  min-height:640px !important;
+  margin:auto !important;
   padding:0 !important;gap:0 !important;
   background:var(--paper) !important;
   border-radius:14px !important;
@@ -74,8 +77,8 @@ html,body{height:100%;margin:0;padding:0}
   animation:rbo-popup-in .4s cubic-bezier(0.34,1.56,0.64,1) both;
 }
 [data-testid="stBottomBlockContainer"]{
-  max-width:460px !important;width:460px !important;
-  padding:.75rem 1.2rem 1rem !important;background:var(--paper) !important;
+  max-width:540px !important;width:540px !important;
+  padding:.4rem 1.2rem .6rem !important;background:var(--paper) !important;
   border-radius:0 0 14px 14px !important;
 }
 [data-testid="stBottom"]>div{background:var(--paper)}
@@ -93,16 +96,17 @@ html,body{height:100%;margin:0;padding:0}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.9rem}
 }
 
-/* ---- Mobile (≤520px): full-screen, no popup, no animation ---- */
+/* ---- Mobile (≤520px): floating popup style ---- */
 @media (max-width:520px){
-  .stApp{padding:0 !important;align-items:stretch !important;background:var(--paper) !important;animation:none !important}
+  .stApp{padding:2vh .5rem 1rem !important;align-items:center !important;background:rgba(20,18,16,0.55) !important;animation:rbo-overlay-in .4s ease both !important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
   [data-testid="stMainBlockContainer"],.block-container{
     max-width:100% !important;width:100% !important;
-    border-radius:0 !important;border:0 !important;
-    box-shadow:none !important;min-height:100vh !important;animation:none !important}
+    border-radius:12px !important;border:1px solid rgba(0,0,0,0.08) !important;
+    box-shadow:0 12px 40px rgba(0,0,0,0.35),0 4px 10px rgba(0,0,0,0.18) !important;
+    min-height:auto !important;animation:rbo-popup-in .4s cubic-bezier(0.34,1.56,0.64,1) both !important}
   [data-testid="stBottomBlockContainer"]{
     max-width:100% !important;width:100% !important;
-    border-radius:0 !important;padding:.6rem .9rem .8rem !important}
+    border-radius:0 0 12px 12px !important;padding:.4rem .9rem .6rem !important}
   .rbo-bar{padding:.7rem .9rem .65rem;animation:none !important}
   .rbo-bar h1{font-size:1.15rem}
   .rbo-bar p{font-size:.7rem}
@@ -110,13 +114,20 @@ html,body{height:100%;margin:0;padding:0}
   .rbo-intro p{font-size:.92rem}
   .rbo-intro a{padding:.55rem .8rem;font-size:.78rem}
   .rbo-rule{margin:.5rem .9rem 0;animation:none !important}
-  .rbo-label{padding:.45rem 0 0 .9rem;animation:none !important}
-  div[data-testid="stHorizontalBlock"]{padding:0 .9rem 0 0}
-  .stButton>button{padding:.4rem .6rem;font-size:.72rem}
+  .rbo-label{padding:.45rem 0 0 .9rem;animation:none !important;font-size:.72rem}
+  div[data-testid="stHorizontalBlock"]{
+    display:flex !important;flex-direction:column !important;
+    align-items:stretch !important;gap:.3rem !important;
+    padding:0 .9rem !important;
+  }
+  div[data-testid="stHorizontalBlock"] > div{
+    width:100% !important;max-width:100% !important;flex:0 0 100% !important;
+  }
+  .stButton>button{padding:.35rem .55rem;font-size:.68rem;float:none !important;width:auto !important}
   [data-testid="stChatMessage"]{padding:.6rem .75rem;margin:.35rem .9rem !important}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.88rem}
-  [data-testid="stChatInput"]{padding:.2rem .5rem !important;border-radius:8px}
-  [data-testid="stChatInput"] textarea{font-size:.88rem;max-height:70px !important}
+  [data-testid="stChatInput"]{padding:.1rem .5rem !important;border-radius:8px}
+  [data-testid="stChatInput"] textarea{font-size:.85rem;max-height:48px !important;min-height:36px !important}
   [data-testid="stAlert"]{margin:.5rem .9rem}
 }
 
@@ -132,8 +143,8 @@ html,body{height:100%;margin:0;padding:0}
   .rbo-bar p{font-size:.8rem}
   .rbo-intro p{font-size:1.05rem}
   [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{font-size:.95rem}
-  [data-testid="stChatInput"]{padding:.35rem .8rem !important;border-radius:12px}
-  [data-testid="stChatInput"] textarea{font-size:.95rem;max-height:90px !important}
+  [data-testid="stChatInput"]{padding:.25rem .8rem !important;border-radius:12px}
+  [data-testid="stChatInput"] textarea{font-size:.95rem;max-height:55px !important;min-height:36px !important}
 }
 
 .rbo-bar{
@@ -162,10 +173,19 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
   transition:all .2s ease}
 .stButton>button:hover,.stButton>button:focus{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-[data-testid="stChatMessage"]{background:var(--grey);border-radius:10px;padding:.7rem .85rem;
-  margin:.45rem 1.2rem !important;border-left:3px solid var(--ink);width:auto !important}
+[data-testid="stChatMessage"]{
+  background:linear-gradient(135deg,#f5f4f2,#eceae7);
+  border-radius:12px;padding:.75rem .9rem;
+  margin:.5rem 1.2rem !important;
+  border-left:3px solid var(--red);
+  width:auto !important;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04);
+}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){
-  background:var(--ink);border-left:3px solid var(--red);border-radius:10px}
+  background:linear-gradient(135deg,#1a1a1a,#000);
+  border-left:3px solid var(--red);border-radius:12px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.25),0 1px 4px rgba(200,16,46,0.15);
+}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) *{color:#fff !important}
 [data-testid^="stChatMessageAvatar"]{display:none}
 [data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{
@@ -173,20 +193,20 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
 [data-testid="stChatMessage"] a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red)}
 [data-testid="stChatMessage"] a:hover{color:var(--red)}
 
-[data-testid="stChatInput"]{border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:none;padding:.3rem .7rem !important}
-[data-testid="stChatInput"] textarea{font:400 .92rem/1.3 var(--sans);color:var(--ink);max-height:80px !important}
-[data-testid="stChatInput"]:focus-within{border-color:var(--red);box-shadow:none}
-[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px}
+[data-testid="stChatInput"]{border:1px solid var(--ink);border-radius:10px;background:var(--paper);box-shadow:none;padding:.1rem .5rem !important}
+[data-testid="stChatInput"] > div{align-items:center !important;gap:.4rem !important}
+[data-testid="stChatInput"] textarea{font:400 .92rem/1.3 var(--sans);color:var(--ink);max-height:50px !important;min-height:36px !important;height:36px !important;resize:none !important}
+[data-testid="stChatInput"] button{background:var(--ink);color:#fff;border-radius:8px;height:34px !important;min-height:34px !important;width:34px !important;min-width:34px !important;padding:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}
 [data-testid="stChatInput"] button:hover{background:var(--red)}
 [data-testid="stAlert"]{border-radius:10px;margin:.6rem 1.2rem}
 
 .rbo-chat-scroll{
-  border:0 !important;
+  border:0 !important;overflow:auto !important;
   scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .rbo-chat-scroll::-webkit-scrollbar{width:4px}
 .rbo-chat-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
 .rbo-chat-scroll > [data-testid="stVerticalBlock"]{
-  padding:.8rem 0 .5rem 0 !important}
+  padding:.8rem 0 1.5rem 0 !important}
 .rbo-chat-scroll [data-testid="stMarkdown"]{
   padding:0 1.2rem !important;margin:0 !important}
 .rbo-chat-scroll [data-testid="stMarkdown"] p{
@@ -199,15 +219,49 @@ div[data-testid="stHorizontalBlock"]{align-items:center;padding:0 1.2rem 0 0;gap
       var w=m.closest('[data-testid="stVerticalBlockBorderWrapper"]');
       if(w){
         w.classList.add('rbo-chat-scroll');
-        w.scrollTop=w.scrollHeight;
+        var msgs=w.querySelectorAll('[data-testid="stChatMessage"]');
+        if(msgs.length>0){
+          w.scrollTop=w.scrollHeight;
+        }else{
+          w.scrollTop=0;
+        }
       }
     });
+    document.querySelectorAll('[data-testid="stChatInput"] textarea').forEach(function(t){
+      t.setAttribute('rows','1');
+      t.style.height='36px';
+    });
+    if(window.innerWidth<=520){
+      document.querySelectorAll('div[data-testid="stHorizontalBlock"]').forEach(function(h){
+        h.style.setProperty('flex-direction','column','important');
+        h.style.setProperty('display','flex','important');
+        h.style.setProperty('gap','.3rem','important');
+        h.querySelectorAll(':scope > div').forEach(function(c){
+          c.style.setProperty('width','100%','important');
+          c.style.setProperty('max-width','100%','important');
+          c.style.setProperty('flex','0 0 100%','important');
+        });
+      });
+      document.querySelectorAll('.stButton>button').forEach(function(b){
+        b.style.setProperty('float','none','important');
+        b.style.setProperty('width','auto','important');
+      });
+    }
+    var bottom=document.querySelector('[data-testid="stBottomBlockContainer"]');
+    var panel=document.querySelector('[data-testid="stMainBlockContainer"]');
+    if(bottom && panel){
+      var avail=window.innerHeight-bottom.offsetHeight;
+      var mt=Math.max(20,(avail-panel.offsetHeight)/2);
+      panel.style.setProperty('position','relative','important');
+      panel.style.setProperty('top',mt+'px','important');
+    }
   }
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',fixChatBox);
   }else{fixChatBox();}
   setTimeout(fixChatBox,100);
   setTimeout(fixChatBox,300);
+  setInterval(fixChatBox,500);
 })();
 </script>
 """, unsafe_allow_html=True)
@@ -241,25 +295,29 @@ if not api_key:
     st.info("Free-text chat needs a configured GLM key (ZHIPU_API_KEY).")
 
 # ---- Messages scroll inside a fixed-height box so the panel stays small
+prompt = st.chat_input("e.g. Two of us in London this Sunday afternoon. We love fairy tales.",
+                       disabled=not api_key)
+
+if prompt:
+    st.session_state.history.append({"role": "user", "content": prompt})
+    chat_storage.save_messages(st.session_state.current_session_id, st.session_state.history)
+
+if not st.session_state.history:
+    st.session_state.history = []
+
+if not st.session_state.history:
+    st.markdown('<div style="padding:.5rem 1.2rem">Tell me what you enjoy, who\'s coming, and when and where you\'d like to go.</div>', unsafe_allow_html=True)
+
 box = st.container(height=330, border=False)
 with box:
     st.markdown('<div class="rbo-chat-marker" style="display:none"></div>', unsafe_allow_html=True)
-    if not st.session_state.history:
-        st.markdown('<div style="padding:0 1.2rem">Tell me what you enjoy, who\'s coming, and when and where you\'d like to go.</div>', unsafe_allow_html=True)
     for message in st.session_state.history:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-prompt = st.chat_input("e.g. Two of us in London this Sunday afternoon. We love fairy tales.",
-                       disabled=not api_key)
 if prompt:
-    st.session_state.history.append({"role": "user", "content": prompt})
-    chat_storage.save_messages(st.session_state.current_session_id, st.session_state.history)
-    with box:
-        with st.chat_message("user"):
-            st.markdown(prompt)
-        with st.spinner("Checking the guide…"):
-            reply, trace = service.run_chat(st.session_state.history, api_key)
+    with st.spinner("Checking the guide…"):
+        reply, trace = service.run_chat(st.session_state.history, api_key)
     st.session_state.history.append({"role": "assistant", "content": reply})
     st.session_state.trace = trace
     chat_storage.save_messages(st.session_state.current_session_id, st.session_state.history)
